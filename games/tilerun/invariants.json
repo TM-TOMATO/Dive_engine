@@ -1,0 +1,1076 @@
+{
+ "invariants": [
+  {
+   "name": "player_never_inside_solid",
+   "why": "Tile collision is resolved every tick, so the player never overlaps a solid tile.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "overlaps_solid": "player"
+    }
+   }
+  },
+  {
+   "name": "fall_speed_capped",
+   "why": "Max fall speed is 1536 sub/tick.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "cmp": [
+      {
+       "path": "player.vy"
+      },
+      ">",
+      1536
+     ]
+    }
+   }
+  },
+  {
+   "name": "upward_speed_capped_by_jump_velocity",
+   "why": "The strongest upward velocity is the jump speed of -1280, and a stomp gives -768.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "cmp": [
+      {
+       "path": "player.vy"
+      },
+      "<",
+      -1280
+     ]
+    }
+   }
+  },
+  {
+   "name": "horizontal_speed_capped",
+   "why": "Max run speed is 384 sub/tick.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "cmp": [
+      {
+       "fn": "abs",
+       "arg": {
+        "path": "player.vx"
+       }
+      },
+      ">",
+      384
+     ]
+    }
+   }
+  },
+  {
+   "name": "variable_jump_cut_when_button_not_held",
+   "why": "On every tick without the jump button held, vy is at least -512. A stomp bounce on that same tick is exempt.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "not": {
+        "cmp": [
+         {
+          "path": "input.jump"
+         },
+         "==",
+         true
+        ]
+       }
+      },
+      {
+       "cmp": [
+        {
+         "path": "player.vy"
+        },
+        "<",
+        -512
+       ]
+      },
+      {
+       "not": {
+        "event": "enemy_stomped"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "jump_never_points_down",
+   "why": "After a jump the player's vy is negative. (vy may be 0 if a ceiling stops the jump in the same tick; it must never point down)",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "jumped"
+      },
+      {
+       "cmp": [
+        {
+         "path": "player.vy"
+        },
+        ">",
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "landed_implies_grounded",
+   "why": "The landed event is emitted when the player is on the ground. (except ticks with damage knockback or respawn, which the spec applies later in the same tick)",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "landed"
+      },
+      {
+       "cmp": [
+        {
+         "path": "player.grounded"
+        },
+        "!=",
+        true
+       ]
+      },
+      {
+       "not": {
+        "or": [
+         {
+          "event": "player_damaged"
+         },
+         {
+          "event": "respawned"
+         },
+         {
+          "event": "player_died"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "no_duplicate_coin_pickup",
+   "why": "The same coin can never be collected twice.",
+   "assertion": {
+    "kind": "always",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "cmp": [
+      {
+       "count_events": "coin_collected"
+      },
+      "==",
+      {
+       "count_events": "coin_collected",
+       "distinct": "coin_id"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "score_rises_only_with_coin_event",
+   "why": "Score increases only on a tick with a coin_collected event.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "cmp": [
+        {
+         "delta": "player.score",
+         "window": 1
+        },
+        ">",
+        0
+       ]
+      },
+      {
+       "not": {
+        "event": "coin_collected"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "coin_event_raises_score",
+   "why": "A coin collected gives score +1 on that tick.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "coin_collected"
+      },
+      {
+       "cmp": [
+        {
+         "delta": "player.score",
+         "window": 1
+        },
+        "<",
+        1
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "hp_within_bounds",
+   "why": "HP is between 0 and 3.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "or": [
+      {
+       "cmp": [
+        {
+         "path": "player.hp"
+        },
+        ">",
+        3
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "path": "player.hp"
+        },
+        "<",
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "invuln_within_bounds",
+   "why": "Invulnerability lasts at most 90 ticks and is never negative.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "or": [
+      {
+       "cmp": [
+        {
+         "path": "player.invuln"
+        },
+        ">",
+        90
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "path": "player.invuln"
+        },
+        "<",
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "damage_grants_invulnerability",
+   "why": "A non-lethal hit starts the 90-tick invulnerability. The check allows a few ticks of slack.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "player_damaged"
+      },
+      {
+       "cmp": [
+        {
+         "path": "player.hp"
+        },
+        ">",
+        0
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "path": "player.invuln"
+        },
+        "<",
+        80
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "no_damage_while_invulnerable",
+   "why": "No damage event fires while invulnerability is still running.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "player_damaged"
+      },
+      {
+       "cmp": [
+        {
+         "prev": "player.invuln"
+        },
+        ">",
+        1
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "damage_event_lowers_hp",
+   "why": "A player_damaged event comes with a drop in HP.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "player_damaged"
+      },
+      {
+       "cmp": [
+        {
+         "delta": "player.hp",
+         "window": 1
+        },
+        ">=",
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "hp_drops_only_on_damage_or_death",
+   "why": "HP falls only through damage or death.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "cmp": [
+        {
+         "delta": "player.hp",
+         "window": 1
+        },
+        "<",
+        0
+       ]
+      },
+      {
+       "not": {
+        "event": "player_damaged"
+       }
+      },
+      {
+       "not": {
+        "event": "player_died"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "hp_rises_only_on_respawn",
+   "why": "Nothing restores HP except a respawn.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "cmp": [
+        {
+         "delta": "player.hp",
+         "window": 1
+        },
+        ">",
+        0
+       ]
+      },
+      {
+       "not": {
+        "event": "respawned"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "stomp_gives_bounce",
+   "why": "A stomp sets vy to -768. (except ticks with damage knockback or respawn, which the spec applies later in the same tick)",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "enemy_stomped"
+      },
+      {
+       "cmp": [
+        {
+         "path": "player.vy"
+        },
+        "!=",
+        -768
+       ]
+      },
+      {
+       "not": {
+        "or": [
+         {
+          "event": "player_damaged"
+         },
+         {
+          "event": "respawned"
+         },
+         {
+          "event": "player_died"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "death_cause_valid",
+   "why": "Every player_died event carries cause spike, enemy or fell_out.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "player_died"
+      },
+      {
+       "not": {
+        "event": "player_died",
+        "where": {
+         "cause": "spike"
+        }
+       }
+      },
+      {
+       "not": {
+        "event": "player_died",
+        "where": {
+         "cause": "enemy"
+        }
+       }
+      },
+      {
+       "not": {
+        "event": "player_died",
+        "where": {
+         "cause": "fell_out"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "enemy_death_means_hp_zero",
+   "why": "Death by an enemy comes after HP reaches 0.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "player_died",
+       "where": {
+        "cause": "enemy"
+       }
+      },
+      {
+       "cmp": [
+        {
+         "path": "player.hp"
+        },
+        ">",
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "respawn_after_about_60_ticks",
+   "why": "The respawn comes 60 ticks after death (58 to 62 allowed).",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "respawned"
+      },
+      {
+       "or": [
+        {
+         "cmp": [
+          {
+           "ticks_since": "player_died",
+           "exclude_current": true
+          },
+          "<",
+          58
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "ticks_since": "player_died",
+           "exclude_current": true
+          },
+          ">",
+          62
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "respawn_resets_velocity",
+   "why": "A respawn sets velocity to 0.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "respawned"
+      },
+      {
+       "or": [
+        {
+         "cmp": [
+          {
+           "path": "player.vx"
+          },
+          "!=",
+          0
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "path": "player.vy"
+          },
+          "!=",
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "respawn_has_positive_hp",
+   "why": "The player is alive after a respawn.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "respawned"
+      },
+      {
+       "cmp": [
+        {
+         "path": "player.hp"
+        },
+        "<=",
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "no_second_death_while_dead",
+   "why": "No second player_died fires during the respawn wait.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "player_died"
+      },
+      {
+       "cmp": [
+        {
+         "ticks_since": "player_died",
+         "exclude_current": true
+        },
+        "<",
+        58
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "no_player_actions_while_dead",
+   "why": "A dead player does not jump, take damage, collect coins or stomp during the respawn wait.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "or": [
+        {
+         "event": "jumped"
+        },
+        {
+         "event": "player_damaged"
+        },
+        {
+         "event": "coin_collected"
+        },
+        {
+         "event": "enemy_stomped"
+        }
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "ticks_since": "player_died",
+         "exclude_current": true
+        },
+        "<",
+        55
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "walkers_never_overlap",
+   "why": "Walkers never overlap each other.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "entities_overlap": [
+      "walker",
+      "walker"
+     ]
+    }
+   }
+  },
+  {
+   "name": "walker_speed_limit",
+   "why": "Walker speed is at most 128.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "any": "walker",
+     "pred": {
+      "cmp": [
+       {
+        "fn": "abs",
+        "arg": {
+         "path": "$e.vx"
+        }
+       },
+       ">",
+       128
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "walkers_not_in_solid",
+   "why": "Walkers never overlap solid tiles.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "any": "walker",
+     "pred": {
+      "overlaps_solid": "$e"
+     }
+    }
+   }
+  },
+  {
+   "name": "never_fall_through_oneway",
+   "why": "The player never passes through a one-way platform from above to below.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "crossed_oneway": "player"
+    }
+   }
+  },
+  {
+   "name": "no_speedup_without_input_on_ground",
+   "why": "Grounded with no move input, speed never grows, because friction applies. (except ticks with damage knockback or respawn, which the spec applies later in the same tick)",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "cmp": [
+        {
+         "prev": "player.grounded"
+        },
+        "==",
+        true
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "path": "input.move"
+        },
+        "==",
+        0
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "fn": "abs",
+         "arg": {
+          "path": "player.vx"
+         }
+        },
+        ">",
+        {
+         "fn": "abs",
+         "arg": {
+          "prev": "player.vx"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "or": [
+         {
+          "event": "player_damaged"
+         },
+         {
+          "event": "respawned"
+         },
+         {
+          "event": "player_died"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "run_acceleration_limit",
+   "why": "Holding right while moving right or standing still adds at most 48 to vx per tick. (except ticks with damage knockback or respawn, which the spec applies later in the same tick)",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "cmp": [
+        {
+         "path": "input.move"
+        },
+        "==",
+        1
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "prev": "player.vx"
+        },
+        ">=",
+        0
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "delta": "player.vx",
+         "window": 1
+        },
+        ">",
+        48
+       ]
+      },
+      {
+       "not": {
+        "or": [
+         {
+          "event": "player_damaged"
+         },
+         {
+          "event": "respawned"
+         },
+         {
+          "event": "player_died"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rising_speed_gain_only_from_jump_or_stomp",
+   "why": "Upward velocity can only increase through a jump or a stomp. (except ticks with damage knockback or respawn, which the spec applies later in the same tick)",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "cmp": [
+        {
+         "prev": "player.vy"
+        },
+        "<=",
+        0
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "delta": "player.vy",
+         "window": 1
+        },
+        "<",
+        0
+       ]
+      },
+      {
+       "not": {
+        "event": "jumped"
+       }
+      },
+      {
+       "not": {
+        "event": "enemy_stomped"
+       }
+      },
+      {
+       "not": {
+        "or": [
+         {
+          "event": "player_damaged"
+         },
+         {
+          "event": "respawned"
+         },
+         {
+          "event": "player_died"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "level_complete_sets_completed",
+   "why": "level_complete sets the world's completed flag.",
+   "assertion": {
+    "kind": "never",
+    "range": {
+     "from": "keyframe",
+     "to": "end"
+    },
+    "pred": {
+     "and": [
+      {
+       "event": "level_complete"
+      },
+      {
+       "cmp": [
+        {
+         "path": "world.completed"
+        },
+        "!=",
+        true
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "judge_notes": [
+  "The \"friction (no input)\" value applies whenever there is no horizontal input, in the air as well as on the ground.",
+  "When the player takes damage (player_damaged) it is knocked back: its vx is set to 256 away from the enemy and its vy to -512, whatever the input; it then moves on by the usual rules. A hit that kills does not knock back: dying sets the player's velocity to 0 and it stays where it died until the respawn.",
+  "While the player is dead (alive=False) the player's timers (invulnerability, coyote, jump buffer) are frozen; only the respawn wait counts down. Respawning sets invulnerability, coyote time and the jump buffer to 0: a jump pressed while dead does not happen after the respawn.",
+  "A spike tile's deadly box is smaller than the tile: 2 px in from its left and right edges and only its lower half (8 px). The player dies when its box overlaps that box, not when it enters the tile.",
+  "A moving platform moves towards its target point by at most its speed on each axis separately every tick (so it can go diagonally first and then along one axis; it does not follow the straight line between the two points), and turns around when it arrives.",
+  "A body moving up that meets a solid tile above it stops rising (vy becomes 0) and falls again at once; there is no event for this. Under a low ceiling a jump or a knockback is therefore cut short within a few ticks."
+ ]
+}

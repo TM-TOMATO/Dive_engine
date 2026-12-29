@@ -1,0 +1,10 @@
+{
+  "invariants": [
+    {"name": "the_boat_is_not_in_a_wall", "why": "The hull, a circle, never reaches into a wall; after a mine this is about the next boat.",
+     "assertion": {"kind": "never", "pred": {"overlaps_solid": "player"}}},
+    {"name": "a_boat_or_the_wait_for_one", "why": "Without a boat the next one is on its way.",
+     "assertion": {"kind": "always", "pred": {"or": [{"cmp": [{"path": "player.alive"}, "==", true]}, {"cmp": [{"path": "world.back_in"}, ">", 0]}]}}},
+    {"name": "the_helm_has_two_ends", "why": "The helm goes from -1 to 1.",
+     "assertion": {"kind": "always", "pred": {"cmp": [{"fn": "abs", "arg": {"path": "world.held.turn"}}, "<=", 1]}}}
+  ]
+}

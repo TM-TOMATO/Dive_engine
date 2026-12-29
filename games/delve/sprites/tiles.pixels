@@ -1,0 +1,60 @@
+// map tiles, 16x16 each. frames: 0 wall (#), 1 floor (.), 2 pit (o)
+palette
+a #4e5468
+b #3a3f50
+c #626a82
+f #23262f
+g #2a2e39
+k #05060a
+m #0d0f16
+frame
+cccccccbcccccccb
+aaaaaaabaaaaaaab
+aaaaaaabaaaaaaab
+aaaaaaabaaaaaaab
+bbbbbbbbbbbbbbbb
+cccbccccccccbccc
+aaabaaaaaaaabaaa
+aaabaaaaaaaabaaa
+aaabaaaaaaaabaaa
+bbbbbbbbbbbbbbbb
+cccccccbcccccccb
+aaaaaaabaaaaaaab
+aaaaaaabaaaaaaab
+aaaaaaabaaaaaaab
+bbbbbbbbbbbbbbbb
+cccbccccccccbccc
+frame
+ffffffffffffffff
+fffgffffffffffff
+ffffffffffgfffff
+ffffffffffffffff
+ffffffgfffffffff
+ffffffffffffffgf
+fgffffffffffffff
+fffffffffgffffff
+ffffffffffffffff
+ffffgfffffffffff
+ffffffffffffgfff
+ffffffffffffffff
+fffffffgffffffff
+ffgfffffffffffgf
+ffffffffffffffff
+ffffffffffgfffff
+frame
+mmmmmmmmmmmmmmmm
+mkkkkkkkkkkkkkkm
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk

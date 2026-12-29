@@ -1,0 +1,134 @@
+{
+  "title": "Delve",
+  "tile_px": 16,
+  "scale": 2,
+  "background": "#14161c",
+  "tiles": {
+    "#": {"color": "#4e5468", "sprite": {"image": "sprites/tiles.png", "frame": [16, 16], "frames": [0]}},
+    ".": {"color": "#23262f", "sprite": {"image": "sprites/tiles.png", "frame": [16, 16], "frames": [1]}},
+    "o": {"color": "#05060a", "sprite": {"image": "sprites/tiles.png", "frame": [16, 16], "frames": [2]}}
+  },
+  "kinds": {
+    "player": {
+      "color": "#5aaaff", "layer": 2,
+      "sprite": {"image": "sprites/player.png", "frame": [16, 16], "frames": [0], "flip_x": "face_x < 0",
+                 "anims": [{"if": "swing > 0", "frames": [3]},
+                           {"if": "vx != 0 || vy != 0", "frames": [1, 2], "fps": 8}]},
+      "states": [{"if": "invuln > 0", "tint": "#ffffff80"}]
+    },
+    "slime": {
+      "color": "#6ad25a", "layer": 1,
+      "sprite": {"image": "sprites/slime.png", "frame": [16, 16], "frames": [0, 1], "fps": 3},
+      "states": [{"if": "stun > 0", "tint": "#ff9090"}]
+    },
+    "door": {"color": "#8c5a32", "sprite": {"image": "sprites/items.png", "frame": [16, 16], "frames": [3]}},
+    "key": {"color": "#fad23c", "sprite": {"image": "sprites/items.png", "frame": [16, 16], "frames": [1]}},
+    "gem": {"color": "#46d2e6", "sprite": {"image": "sprites/items.png", "frame": [16, 16], "frames": [0]}},
+    "heart": {"color": "#f05a78", "sprite": {"image": "sprites/items.png", "frame": [16, 16], "frames": [2]}},
+    "exit": {"color": "#ffc828", "sprite": {"image": "sprites/items.png", "frame": [16, 16], "frames": [4]}}
+  },
+  "hud": [
+    {"slot": "top_left", "icons": {"count": "hp", "max": 5, "shape": "heart", "size": 18}},
+    {"slot": "top_right", "text": {"ko": "보석 {gems}   열쇠 {keys}", "en": "Gems {gems}   Keys {keys}"}, "size": 16, "panel": "#0b1020b0"}
+  ],
+  "overlays": [],
+  "menus": {
+    "title": {
+      "title": "DELVE", "sub": {"ko": "방향키 이동 · Space 공격 · Esc 메뉴", "en": "Arrows move · Space attack · Esc menu"},
+      "items": [
+        {"text": {"ko": "이어하기", "en": "Continue"}, "do": "load", "if_saved": true},
+        {"text": {"ko": "새로 시작", "en": "New game"}, "do": "resume"},
+        {"text": {"ko": "끝내기", "en": "Quit"}, "do": "quit"}
+      ]
+    },
+    "pause": {
+      "title": {"ko": "일시정지", "en": "Paused"},
+      "items": [
+        {"text": {"ko": "계속하기", "en": "Resume"}, "do": "resume"},
+        {"text": {"ko": "저장", "en": "Save"}, "do": "save"},
+        {"text": {"ko": "불러오기", "en": "Load"}, "do": "load", "if_saved": true},
+        {"text": {"ko": "키 설정", "en": "Keys"}, "do": "keys"},
+        {"text": {"ko": "소리 크기", "en": "Volume"}, "do": "volume"},
+        {"text": {"ko": "전체 화면", "en": "Full screen"}, "do": "fullscreen"},
+        {"text": {"ko": "처음부터", "en": "From the start"}, "do": "restart"},
+        {"text": {"ko": "끝내기", "en": "Quit"}, "do": "quit"}
+      ]
+    },
+    "clear": {
+      "title": {"ko": "클리어!", "en": "Clear!"}, "sub": {"ko": "보석 {gems}개", "en": "Gems {gems}"}, "color": "#a8f08a",
+      "items": [
+        {"text": {"ko": "다시 하기", "en": "Play again"}, "do": "restart"},
+        {"text": {"ko": "끝내기", "en": "Quit"}, "do": "quit"}
+      ]
+    }
+  },
+  "start_menu": "title",
+  "pause_menu": "pause",
+  "auto_menus": [{"if": "completed", "menu": "clear"}],
+  "events": {
+    "swing": {"sound": "swing"},
+    "enemy_hit": {"sound": "hit"},
+    "player_damaged": {"shake": 6, "flash": "#ff304040", "secs": 0.3, "sound": "hurt"},
+    "fell_in_pit": {"shake": 4, "secs": 0.3, "sound": "fall"},
+    "enemy_killed": {"text": {"ko": "처치!", "en": "Slain!"}, "color": "#a8f08a", "secs": 0.7, "sound": "kill"},
+    "gem_collected": {"text": {"ko": "+보석", "en": "+Gem"}, "color": "#46d2e6", "secs": 0.7, "sound": "gem"},
+    "key_collected": {"text": {"ko": "+열쇠", "en": "+Key"}, "color": "#fad23c", "secs": 0.7, "sound": "key"},
+    "heart_collected": {"text": {"ko": "+체력", "en": "+Health"}, "color": "#f05a78", "secs": 0.7, "sound": "heart"},
+    "door_opened": {"text": {"ko": "문이 열렸다", "en": "The door opened"}, "at": "top", "size": 16, "secs": 1.0, "sound": "door"},
+    "level_complete": {"sound": "clear"}
+  },
+  "sounds": {
+    "swing": {"wave": "noise", "freq": [9000, 3000], "secs": 0.09, "highpass": 1500, "volume": 0.25},
+    "hit":   {"wave": "square", "freq": [420, 160], "secs": 0.08, "duty": 0.25, "volume": 0.35},
+    "kill":  {"wave": "noise", "freq": [3000, 400], "secs": 0.25, "lowpass": 2500, "volume": 0.45},
+    "hurt":  {"wave": "saw", "freq": [300, 90], "secs": 0.22, "lowpass": 1800, "volume": 0.45},
+    "fall":  {"wave": "triangle", "freq": [700, 80], "secs": 0.5, "volume": 0.5},
+    "gem":   {"wave": "square", "notes": "E6 B6", "step": 0.06, "duty": 0.25, "volume": 0.3},
+    "key":   {"wave": "square", "notes": "C6 E6 G6", "step": 0.05, "duty": 0.5, "volume": 0.3},
+    "heart": {"wave": "triangle", "notes": "C5 E5 G5 C6", "step": 0.06, "volume": 0.5},
+    "door":  {"wave": "saw", "freq": [90, 140], "secs": 0.35, "lowpass": 900, "vibrato": [18, 0.6], "volume": 0.45},
+    "clear": {"wave": "square", "notes": "C5 E5 G5 C6 ~ ~ G5 C6 ~ ~ ~", "step": 0.09, "duty": 0.25, "volume": 0.35}
+  },
+  "music": {
+    "tempo": 96, "steps_per_beat": 2, "volume": 0.22,
+    "tracks": [
+      {"wave": "triangle", "notes": "A2 - A2 - E2 - E2 - | F2 - F2 - G2 - G2 - | A2 - A2 - E2 - E2 - | F2 - G2 - A2 ~ ~ ~", "volume": 0.6},
+      {"wave": "square", "duty": 0.25, "lowpass": 2200, "volume": 0.25,
+       "notes": "A4 - C5 E5 ~ - D5 C5 | B4 ~ - - G4 ~ - - | A4 - C5 E5 ~ - G5 E5 | D5 C5 B4 ~ A4 ~ - -"}
+    ]
+  },
+  "tools": {
+    "tabs": [
+      {"name": {"ko": "상태", "en": "State"}, "parts": [{"part": "watch"}]},
+      {"name": {"ko": "지도", "en": "Map"}, "parts": [
+        {"part": "row", "parts": [
+          {"part": "bar", "label": {"ko": "체력", "en": "Health"}, "value": "hp", "max": 5, "text": "{hp} / 5"},
+          {"part": "button", "label": {"ko": "체력 채우기", "en": "Heal"}, "command": {"type": "dev_heal"}}
+        ]},
+        {"part": "row", "parts": [
+          {"part": "select", "label": {"ko": "놓을 것", "en": "Place"}, "name": "kind", "choices": ["slime", "gem", "key", "heart"]},
+          {"part": "switch", "label": {"ko": "옮기기", "en": "Move"}, "name": "move", "note": {"ko": "켜면 놓는 대신, 고른 것을 클릭한 칸으로 옮깁니다. 고른 것이 없으면 플레이어를 옮깁니다", "en": "When on, a click moves the selected thing to that cell instead of placing one. With nothing selected it moves the player"}}
+        ]},
+        {"part": "screen", "name": "map", "size": [320, 206]},
+        {"part": "text", "text": {"ko": "클릭하면 그 칸에 놓고, 오른쪽 클릭은 가까운 것을 고릅니다", "en": "A click places it in that cell; a right click selects the nearest thing"}, "dim": true},
+        {"part": "row", "of": "$selected", "if": "kind && alive", "parts": [
+          {"part": "value", "label": {"ko": "고른 것", "en": "Selected"}, "of": "$selected", "text": "{kind} {id}"},
+          {"part": "button", "label": {"ko": "없애기", "en": "Remove"}, "of": "$selected", "if": "kind == slime || kind == gem || kind == key || kind == heart || kind == door", "command": {"type": "dev_remove", "id": "$selected"}}
+        ]},
+        {"part": "group", "title": {"ko": "적", "en": "Enemies"}, "open": true, "parts": [
+          {"part": "table", "kind": "slime", "columns": ["id", "hp", "chasing", "x", "y"], "limit": 12}
+        ]}
+      ]},
+      {"name": {"ko": "엔티티", "en": "Entities"}, "parts": [{"part": "entities"}]},
+      {"name": {"ko": "이벤트", "en": "Events"}, "parts": [{"part": "events"}]},
+      {"name": {"ko": "조정", "en": "Tune"}, "parts": [{"part": "tune"}]}
+    ]
+  },
+  "input": {
+    "axes": [
+      {"command": "move", "field": "dx", "neg": ["Left", "A", "PadLeft"], "pos": ["Right", "D", "PadRight"], "labels": [{"ko": "왼쪽", "en": "Left"}, {"ko": "오른쪽", "en": "Right"}]},
+      {"command": "move", "field": "dy", "neg": ["Up", "W", "PadUp"], "pos": ["Down", "S", "PadDown"], "labels": [{"ko": "위", "en": "Up"}, {"ko": "아래", "en": "Down"}]}
+    ],
+    "buttons": [{"command": "attack", "field": "pressed", "keys": ["Space", "J", "PadA", "PadX"], "label": {"ko": "공격", "en": "Attack"}}]
+  }
+}

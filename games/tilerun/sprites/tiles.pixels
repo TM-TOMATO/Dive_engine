@@ -1,0 +1,82 @@
+// map tiles, 16x16 each. frames: 0 ground with grass (#), 1 one-way plank (=), 2 spikes (^, the lower half hurts), 3 earth (# under #)
+palette
+g #6fbf4a
+h #4f9a36
+d #6b4a2f
+e #54381f
+f #7d5a3a
+k #2a1c10
+w #b98a4e
+v #8f6534
+x #5f4222
+s #e8eaf0
+t #a9b0c2
+r #7d8499
+frame
+gggggggggggggggg
+ghgggghggggghggg
+hhghhghhgghghhgh
+ehhehhehheheheeh
+ddddddddfddddddd
+dddfdddddddddedd
+ddddddddddddkddd
+dedddddfdddddddd
+ddddddddddddddfd
+dddddkdddddddddd
+dfdddddddddedddd
+dddddddddfdddddd
+ddddedddddddddkd
+ddddddddddfddddd
+dkdddddddddddddd
+ddddddfdddddeddd
+frame
+wwwwwwwwwwwwwwww
+wvwwwwwwvwwwwwwv
+vvvvvvvvvvvvvvvv
+xxvxxxxxxxvxxxxx
+.x............x.
+.x............x.
+................
+................
+................
+................
+................
+................
+................
+................
+................
+................
+frame
+................
+................
+................
+................
+................
+................
+................
+................
+..s...s...s...s.
+..s...s...s...s.
+.sts.sts.sts.sts
+.sts.sts.sts.sts
+.sts.sts.sts.sts
+sttrsttrsttrsttr
+sttrsttrsttrsttr
+rrrrrrrrrrrrrrrr
+frame
+ddddddddfddddddd
+dddfdddddddddedd
+ddddddddddddkddd
+dedddddfdddddddd
+ddddddddddddddfd
+dddddkdddddddddd
+dfdddddddddedddd
+dddddddddfdddddd
+ddddedddddddddkd
+ddddddddddfddddd
+dkdddddddddddddd
+ddddddfdddddeddd
+ddddddddddddddfd
+dddfdddddkdddddd
+ddddddddddddeddd
+dedddddddfdddddd

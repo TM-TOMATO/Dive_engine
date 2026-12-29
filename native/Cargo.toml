@@ -1,0 +1,39 @@
+# Dive Engine, Rust side (M2 option C).
+# dive_native (option B prototype, built by maturin) stays outside the workspace.
+[workspace]
+resolver = "2"
+members = ["dive_core", "dive_play", "games/delve", "games/tilerun", "games/hop3d", "games/swarm"]
+exclude = ["dive_native"]
+
+[workspace.dependencies]
+# float_roundtrip: a float read back from JSON text is the same bits (snapshots, reports, swaps)
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+
+[profile.release]
+lto = true
+codegen-units = 1
+# a whole number that overflows stops the tick with an error instead of going on with a wrong value
+# (exported games too: that profile inherits this one)
+overflow-checks = true
+
+# an exported game (dive/export.py): what players get. Thin LTO: most of full LTO's speed and
+# size for a fraction of its link time; no symbols
+[profile.export]
+inherits = "release"
+lto = "thin"
+codegen-units = 16
+strip = true
+
+# builds made for agents and the gateway (dive/remote.py): quick to rebuild after an edit
+[profile.agent]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+# the engine's and the games' own debug_assert! runs here (not the dependencies': egui would
+# paint its warnings on the window)
+debug-assertions = true
+
+[profile.agent.package."*"]
+debug-assertions = false

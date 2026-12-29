@@ -1,0 +1,133 @@
+{
+  "title": "Tilerun",
+  "tile_px": 16,
+  "scale": 2,
+  "background": "#7ec8f0",
+  "tiles": {
+    "#": {"color": "#6b4a2f", "sprite": {"image": "sprites/tiles.png", "frame": [16, 16], "frames": [0]},
+          "under": {"image": "sprites/tiles.png", "frame": [16, 16], "frames": [3]}},
+    "=": {"color": "#b98a4e", "sprite": {"image": "sprites/tiles.png", "frame": [16, 16], "frames": [1]}},
+    "^": {"color": "#d24646", "sprite": {"image": "sprites/tiles.png", "frame": [16, 16], "frames": [2]}}
+  },
+  "kinds": {
+    "player": {
+      "color": "#5aaaff", "layer": 2,
+      "sprite": {"image": "sprites/player.png", "frame": [16, 16], "frames": [0], "flip_x": "facing < 0",
+                 "anims": [{"if": "!grounded", "frames": [3]},
+                           {"if": "vx != 0", "frames": [1, 0, 2, 0], "fps": 10}]},
+      "states": [{"if": "invuln > 0", "tint": "#ffffff80"}]
+    },
+    "walker": {
+      "color": "#e65a50", "layer": 1,
+      "sprite": {"image": "sprites/walker.png", "frame": [16, 16], "frames": [0, 1], "fps": 4, "flip_x": "dir < 0"}
+    },
+    "platform": {"color": "#aa8250", "sprite": {"image": "sprites/platform.png"}},
+    "coin": {"color": "#fad23c", "sprite": {"image": "sprites/items.png", "frame": [16, 16], "frames": [0, 1, 2, 3], "fps": 8}},
+    "checkpoint": {"color": "#5ac878", "sprite": {"image": "sprites/items.png", "frame": [16, 16], "frames": [4]}},
+    "goal": {"color": "#ffc828", "sprite": {"image": "sprites/items.png", "frame": [16, 16], "frames": [5]}}
+  },
+  "hud": [
+    {"slot": "top_left", "icons": {"count": "hp", "max": 3, "shape": "heart", "size": 18}},
+    {"slot": "top_right", "icons": {"count": 1, "shape": "circle", "color": "#fad23c", "size": 14}, "text": "{score}", "size": 16, "panel": "#0b102090"},
+    {"slot": "bottom_left", "text": {"ko": "쓰러진 횟수 {deaths}", "en": "Falls {deaths}"}, "size": 13, "color": "#ffffffc0", "if": "deaths > 0"}
+  ],
+  "overlays": [],
+  "events": {
+    "jumped": {"sound": "jump"},
+    "landed": {"sound": "land"},
+    "coin_collected": {"text": "+1", "color": "#fad23c", "secs": 0.6, "sound": "coin"},
+    "checkpoint_reached": {"text": {"ko": "체크포인트", "en": "Checkpoint"}, "color": "#5ac878", "secs": 1.0, "sound": "checkpoint"},
+    "enemy_stomped": {"text": {"ko": "쿵!", "en": "Thud!"}, "color": "#ffffff", "secs": 0.5, "shake": 3, "sound": "stomp"},
+    "player_damaged": {"shake": 6, "flash": "#ff304040", "secs": 0.3, "sound": "hurt"},
+    "player_died": {"shake": 8, "flash": "#ff3040a0", "secs": 0.5, "sound": "die"},
+    "respawned": {"sound": "respawn"},
+    "level_complete": {"sound": "clear"}
+  },
+  "sounds": {
+    "jump":  {"wave": "square", "freq": [330, 660], "secs": 0.12, "duty": 0.25, "volume": 0.28},
+    "land":  {"wave": "noise", "freq": [900, 200], "secs": 0.05, "lowpass": 900, "volume": 0.18},
+    "coin":  {"wave": "square", "notes": "B5 E6", "step": 0.07, "duty": 0.5, "volume": 0.3},
+    "checkpoint": {"wave": "triangle", "notes": "C5 E5 G5 C6", "step": 0.07, "volume": 0.5},
+    "stomp": {"wave": "square", "freq": [520, 120], "secs": 0.12, "duty": 0.5, "volume": 0.35},
+    "hurt":  {"wave": "saw", "freq": [300, 90], "secs": 0.22, "lowpass": 1800, "volume": 0.4},
+    "die":   {"wave": "triangle", "freq": [600, 70], "secs": 0.6, "vibrato": [9, 0.3], "volume": 0.5},
+    "respawn": {"wave": "triangle", "freq": [220, 440], "secs": 0.18, "volume": 0.35},
+    "clear": {"wave": "square", "notes": "G5 C6 E6 G6 ~ E6 G6 ~ ~ ~", "step": 0.09, "duty": 0.25, "volume": 0.35}
+  },
+  "music": {
+    "tempo": 138, "steps_per_beat": 2, "volume": 0.2,
+    "tracks": [
+      {"wave": "triangle", "volume": 0.6,
+       "notes": "C3 - G2 - C3 - G2 - | A2 - E2 - A2 - E2 - | F2 - C3 - F2 - C3 - | G2 - D3 - G2 B2 D3 -"},
+      {"wave": "square", "duty": 0.25, "lowpass": 3000, "volume": 0.24,
+       "notes": "E5 G5 C6 ~ G5 E5 G5 ~ | E5 A5 C6 ~ A5 E5 C5 ~ | F5 A5 C6 ~ A5 F5 A5 ~ | G5 B5 D6 B5 G5 ~ D5 ~"},
+      {"wave": "noise", "lowpass": 6000, "volume": 0.06,
+       "notes": "C4 ~ C4 ~ C4 ~ C4 C4"}
+    ]
+  },
+  "menus": {
+    "title": {
+      "title": "TILERUN", "sub": {"ko": "← → 달리기 · Space 점프 · Esc 메뉴", "en": "← → run · Space jump · Esc menu"}, "background": "#0b1020c0",
+      "items": [
+        {"text": {"ko": "이어하기", "en": "Continue"}, "do": "load", "if_saved": true},
+        {"text": {"ko": "시작", "en": "Start"}, "do": "resume"},
+        {"text": {"ko": "끝내기", "en": "Quit"}, "do": "quit"}
+      ]
+    },
+    "pause": {
+      "title": {"ko": "일시정지", "en": "Paused"},
+      "items": [
+        {"text": {"ko": "계속하기", "en": "Resume"}, "do": "resume"},
+        {"text": {"ko": "저장", "en": "Save"}, "do": "save"},
+        {"text": {"ko": "불러오기", "en": "Load"}, "do": "load", "if_saved": true},
+        {"text": {"ko": "키 설정", "en": "Keys"}, "do": "keys"},
+        {"text": {"ko": "소리 크기", "en": "Volume"}, "do": "volume"},
+        {"text": {"ko": "전체 화면", "en": "Full screen"}, "do": "fullscreen"},
+        {"text": {"ko": "처음부터", "en": "From the start"}, "do": "restart"},
+        {"text": {"ko": "끝내기", "en": "Quit"}, "do": "quit"}
+      ]
+    },
+    "clear": {
+      "title": {"ko": "클리어!", "en": "Clear!"}, "sub": {"ko": "동전 {score}개 · 쓰러진 횟수 {deaths}", "en": "Coins {score} · Falls {deaths}"}, "color": "#a8f08a",
+      "items": [
+        {"text": {"ko": "다시 하기", "en": "Play again"}, "do": "restart"},
+        {"text": {"ko": "끝내기", "en": "Quit"}, "do": "quit"}
+      ]
+    }
+  },
+  "export": {"name": "Tilerun", "level": "tilerun_1", "reports": true},
+  "start_menu": "title",
+  "pause_menu": "pause",
+  "auto_menus": [{"if": "completed", "menu": "clear"}],
+  "tools": {
+    "tabs": [
+      {"name": {"ko": "상태", "en": "State"}, "parts": [{"part": "watch"}]},
+      {"name": {"ko": "지도", "en": "Map"}, "parts": [
+        {"part": "row", "parts": [
+          {"part": "bar", "label": {"ko": "체력", "en": "Health"}, "value": "hp", "max": 3, "text": "{hp} / 3"},
+          {"part": "button", "label": {"ko": "체력 채우기", "en": "Heal"}, "command": {"type": "dev_heal"}}
+        ]},
+        {"part": "row", "parts": [
+          {"part": "select", "label": {"ko": "놓을 것", "en": "Place"}, "name": "kind", "choices": ["walker", "coin"]},
+          {"part": "switch", "label": {"ko": "옮기기", "en": "Move"}, "name": "move", "note": {"ko": "켜면 놓는 대신, 고른 것을 클릭한 칸으로 옮깁니다. 고른 것이 없으면 플레이어를 옮깁니다", "en": "When on, a click moves the selected thing to that cell instead of placing one. With nothing selected it moves the player"}}
+        ]},
+        {"part": "screen", "name": "map", "size": [320, 120]},
+        {"part": "text", "text": {"ko": "클릭하면 그 칸에 놓고(walker는 그 아래 바닥에), 오른쪽 클릭은 가까운 것을 고릅니다", "en": "A click places it in that cell (a walker on the floor below it); a right click selects the nearest thing"}, "dim": true},
+        {"part": "row", "of": "$selected", "if": "kind && alive", "parts": [
+          {"part": "value", "label": {"ko": "고른 것", "en": "Selected"}, "of": "$selected", "text": "{kind} {id}"},
+          {"part": "button", "label": {"ko": "없애기", "en": "Remove"}, "of": "$selected", "if": "kind == walker || kind == coin", "command": {"type": "dev_remove", "id": "$selected"}}
+        ]},
+        {"part": "group", "title": {"ko": "적", "en": "Enemies"}, "open": true, "parts": [
+          {"part": "table", "kind": "walker", "columns": ["id", "dir", "x", "y"], "limit": 12}
+        ]}
+      ]},
+      {"name": {"ko": "엔티티", "en": "Entities"}, "parts": [{"part": "entities"}]},
+      {"name": {"ko": "이벤트", "en": "Events"}, "parts": [{"part": "events"}]},
+      {"name": {"ko": "조정", "en": "Tune"}, "parts": [{"part": "tune"}]}
+    ]
+  },
+  "input": {
+    "axes": [{"command": "move", "field": "dir", "neg": ["Left", "A", "PadLeft"], "pos": ["Right", "D", "PadRight"], "labels": [{"ko": "왼쪽", "en": "Left"}, {"ko": "오른쪽", "en": "Right"}]}],
+    "buttons": [{"command": "jump", "field": "pressed", "keys": ["Space", "Z", "Up", "W", "PadA"], "label": {"ko": "점프", "en": "Jump"}}]
+  }
+}

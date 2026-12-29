@@ -1,0 +1,18 @@
+{
+  "title": "Duel",
+  "view": {"unit_px": 60, "follow": "none", "bounds": [-8, -4.5, 8, 4.5]},
+  "kinds": {
+    "ball": {"shape": "circle", "r": 0.15, "color": "#ffffff"},
+    "paddle": {"shape": "rect", "w": 0.2, "h": 1.6, "anchor": "center", "color": "#5aaaff"}
+  },
+  "hud": [
+    {"slot": "top", "text": "{g.rallies}"},
+    {"slot": "top_left", "text": "{points}", "of": {"kind": "paddle", "if": "x < 0"}},
+    {"slot": "top_right", "text": "{points}", "of": {"kind": "paddle", "if": "x > 0"}}
+  ],
+  "input": {"axes": [
+    {"command": "steer", "field": "dir", "with": {"entity": 2}, "neg": ["W"], "pos": ["S"], "labels": ["left player up", "left player down"]},
+    {"command": "steer", "field": "dir", "with": {"entity": 3}, "neg": ["Up"], "pos": ["Down"], "labels": ["right player up", "right player down"]}
+  ]},
+  "tools": {"open": "watch", "watch": [{"label": "chosen", "text": "{kind} {y:.1}", "of": "$selected"}]}
+}

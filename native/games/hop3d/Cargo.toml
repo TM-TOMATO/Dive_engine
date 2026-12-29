@@ -1,0 +1,10 @@
+[package]
+name = "hop3d"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+dive_core = { path = "../../dive_core" }
+serde_json = { workspace = true }

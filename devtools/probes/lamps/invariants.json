@@ -1,0 +1,9 @@
+{
+  "invariants": [
+    {"name": "solved_is_dark", "why": "Solved means that no lamp is lit.",
+     "assertion": {"kind": "never", "pred": {"and": [{"cmp": [{"path": "world.completed"}, "==", true]}, {"contains": [{"path": "world.lit"}, true]}]}}},
+    {"name": "the_board_keeps_its_size", "why": "A board has size times size lamps.",
+     "assertion": {"kind": "always", "pred": {"cmp": [{"fn": "len", "arg": {"path": "world.lit"}}, "==",
+       {"op": "*", "args": [{"path": "world.size"}, {"path": "world.size"}]}]}}}
+  ]
+}

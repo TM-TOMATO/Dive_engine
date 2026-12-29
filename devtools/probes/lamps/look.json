@@ -1,0 +1,8 @@
+{
+  "title": "Lamps",
+  "background": "#10131c",
+  "view": {"unit_px": 1, "follow": "none"},
+  "hud": [{"slot": "top_right", "text": "{g.name}"}, {"slot": "bottom_right", "text": "{g.presses.len} pressed", "if": "g.presses.len > 0"}],
+  "overlays": [{"if": "completed", "text": "Solved", "dim": true}],
+  "input": {"buttons": [{"command": "undo", "keys": ["Backspace"], "label": "take back"}]}
+}

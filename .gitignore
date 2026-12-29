@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runtime/
+*.egg-info/
+.env
+.env.*
+native/*/target/
+native/target/
+play_feedback/
+# a play home at the repository root (DIVE_HOME=.): the user's reports and review queue
+bug_reports/
+candidates/
+similar_cache.json
+similar_said.json
+/ai.json
+/ai_usage.jsonl
+changes/
+# exported games (dive/export.py)
+dist/
+# what the play window keeps in a play home (here when DIVE_HOME is the repository)
+/settings/
+/keys/
+/saves/
+# (last) a game may have the name of a folder left out above: its own two folders are never left out
+!/games/*/
+!/native/games/*/

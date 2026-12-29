@@ -1,0 +1,18 @@
+{
+  "title": {"ko": "분대", "en": "Squad"},
+  "tile_px": 32,
+  "background": "#181a22",
+  "view": {"follow": "none"},
+  "tiles": {"#": {"color": "#4e5468"}, ".": {"color": "#23262f"}},
+  "kinds": {
+    "soldier": {"x": "col", "y": "row", "w": 1, "h": 1, "color": "#5aaaff"},
+    "captain": {"x": "col", "y": "row", "w": 1, "h": 1, "color": "#ffdc5a", "label": {"ko": "대장 {hp}", "en": "Captain {hp}"}},
+    "goblin": {"x": "col", "y": "row", "w": 1, "h": 1, "color": "#6bcf7f"}
+  },
+  "hud": [
+    {"slot": "top_left", "text": {"ko": "{g.turn}턴 · {g.gold} 골드", "en": "Turn {g.turn} · {g.gold} gold"}},
+    {"slot": "bottom", "text": "{g.said}"}
+  ],
+  "overlays": [{"if": "g.over != \"\"", "text": "{g.over}", "dim": true}],
+  "window_keys": {"restart": null, "pause": null}
+}

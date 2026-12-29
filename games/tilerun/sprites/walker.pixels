@@ -1,0 +1,42 @@
+// the walker, 16x16, facing right. frames: 0-1 walking
+palette
+k #2a1014
+r #e65a50
+d #b23a36
+w #ffffff
+p #1b1f2a
+o #ff9a7a
+frame
+................
+................
+....kkkkkkkk....
+...krrrrrrrrk...
+..krrorrrrrrrk..
+.krrrrrrrrrrrrk.
+.krrrrwwkrwwkrk.
+.krrrrwpkrwpkrk.
+.krrrrrrrrrrrrk.
+.krrrrrkkkkkrrk.
+.kdrrrrrrrrrrdk.
+.kddrrrrrrrrddk.
+..kddddddddddk..
+..kkkkkkkkkkkk..
+..kdk......kdk..
+..kkk......kkk..
+frame
+................
+................
+................
+....kkkkkkkk....
+...krrrrrrrrk...
+..krrorrrrrrrk..
+.krrrrwwkrwwkrk.
+.krrrrwpkrwpkrk.
+.krrrrrrrrrrrrk.
+.krrrrrkkkkkrrk.
+.kdrrrrrrrrrrdk.
+.kddrrrrrrrrddk.
+..kddddddddddk..
+..kkkkkkkkkkkk..
+...kdk....kdk...
+...kkk....kkk...

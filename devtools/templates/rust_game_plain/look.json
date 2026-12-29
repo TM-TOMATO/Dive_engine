@@ -1,0 +1,21 @@
+{
+  "title": "__TYPE__",
+  "background": "#181a22",
+  "view": {"unit_px": 1, "follow": "none"},
+  "hud": ["tries"],
+  "overlays": [],
+  "input": {
+    "axes": [
+      {"command": "across", "field": "by", "neg": ["Left", "A"], "pos": ["Right", "D"], "labels": ["왼쪽", "오른쪽"]},
+      {"command": "down", "field": "by", "neg": ["Up", "W"], "pos": ["Down", "S"], "labels": ["위쪽", "아래쪽"]}
+    ],
+    "buttons": [{"command": "turn", "keys": ["Space", "Enter"], "label": "뒤집기"}]
+  },
+  "menus": {
+    "end": {"title": "모두 찾았다", "sub": "{tries}번 만에", "items": [
+      {"text": "첫째 판", "do": "level:__NAME___1"},
+      {"text": "둘째 판", "do": "level:__NAME___2"}]}
+  },
+  "auto_menus": [{"if": "completed", "menu": "end"}],
+  "export": {"level": "__NAME___1"}
+}

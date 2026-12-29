@@ -1,0 +1,10 @@
+{
+  "invariants": [
+    {"name": "nobody_stands_in_a_wall", "why": "A unit stands on a free cell.",
+     "assertion": {"kind": "never", "define": {"in_a_wall": {"cmp": [{"tile_at": [{"path": "$e.col"}, {"path": "$e.row"}]}, "==", "#"]}},
+       "pred": {"or": [{"any": "soldier", "pred": {"use": "in_a_wall"}}, {"any": "captain", "pred": {"use": "in_a_wall"}},
+                       {"any": "goblin", "pred": {"use": "in_a_wall"}}]}}},
+    {"name": "five_orders_are_kept", "why": "The last five orders are kept, no more.",
+     "assertion": {"kind": "always", "pred": {"cmp": [{"fn": "len", "arg": {"path": "world.input"}}, "<=", 5]}}}
+  ]
+}

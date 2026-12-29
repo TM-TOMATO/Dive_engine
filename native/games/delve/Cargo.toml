@@ -1,0 +1,26 @@
+[package]
+name = "delve"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+dive_core = { path = "../../dive_core" }
+serde_json = { workspace = true }
+dive_play = { path = "../../dive_play", optional = true }
+
+[features]
+# the game window (dive_play, M3); the gateway's builds leave it out
+play = ["dep:dive_play"]
+# the game for players, its files inside the executable (dive/export.py, M5)
+export = ["play"]
+
+[[bin]]
+name = "delve"
+path = "src/main.rs"
+
+[[bin]]
+name = "delve-play"
+path = "src/play.rs"
+required-features = ["play"]

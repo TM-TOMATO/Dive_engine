@@ -1,0 +1,6 @@
+{
+  "name": "arena_1",
+  "arena": [64000, 36000],
+  "waves": 5,
+  "entities": [{"kind": "player", "x": 32000, "y": 18000}]
+}

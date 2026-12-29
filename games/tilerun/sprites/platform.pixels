@@ -1,0 +1,16 @@
+// the moving platform, 32x8
+palette
+k #3b2a14
+w #c79a5a
+v #a57a40
+x #7a5628
+n #e8d9b0
+frame
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwk
+kwnwwwwwwwvwwwwwwwwwwvwwwwwwwnwk
+kvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvk
+kvxvvvvvvvxvvvvvvvvvvxvvvvvvvxvk
+kxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxk
+.kxxkkkkkkkkkkkkkkkkkkkkkkkkxxk.
+..kk........................kk..

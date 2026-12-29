@@ -1,0 +1,9 @@
+{
+  "invariants": [
+    {"name": "paddles_stay_in_the_court", "why": "A paddle, 1.6 high, never leaves the court (9 high).",
+     "assertion": {"kind": "always", "pred": {"all": "paddle", "pred": {"cmp": [{"fn": "abs", "arg": {"path": "$e.y"}}, "<=", 3.7001]}}}},
+    {"name": "the_ball_is_in_the_court", "why": "A ball that leaves it is a point, and a new one is served.",
+     "assertion": {"kind": "never", "pred": {"any": "ball", "pred": {"or": [
+       {"cmp": [{"fn": "abs", "arg": {"path": "$e.x"}}, ">", 8]}, {"cmp": [{"fn": "abs", "arg": {"path": "$e.y"}}, ">", 4.5]}]}}}}
+  ]
+}

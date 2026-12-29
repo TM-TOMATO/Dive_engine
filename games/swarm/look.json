@@ -1,0 +1,94 @@
+{
+  "title": "Swarm",
+  "scale": 1.5,
+  "background": "#0b0f1a",
+  "view": {"unit_px": 0.01, "follow": "none", "bounds": "arena", "border": "#24304a"},
+  "kinds": {
+    "player": {
+      "shape": "circle", "r": "r", "color": "#5aaaff", "outline": "#dbeafe", "dir": ["fx", "fy"], "layer": 2,
+      "states": [{"if": "inv > 0", "color": "#5aaaff40"}]
+    },
+    "bullet": {"shape": "circle", "r": "r", "color": "#fde68a", "layer": 1},
+    "brute": {
+      "shape": "circle", "r": "r", "color": "#c084fc", "outline": "#581c87",
+      "states": [{"if": "hurt > 0", "color": "#ffffff"}],
+      "bar": {"value": "hp", "max": "max_hp", "color": "#c084fc", "height": 4}
+    }
+  },
+  "hud": [
+    {"slot": "top_left", "bar": {"value": "hp", "max": "max_hp", "color": "#f05a78", "width": 140}, "text": "HP"},
+    {"slot": "top_right", "text": {"ko": "점수 {g.score}", "en": "Score {g.score}"}},
+    {"slot": "top", "text": {"ko": "웨이브 {g.wave} / {g.waves}", "en": "Wave {g.wave} / {g.waves}"}, "if": "g.wave > 0", "size": 16, "color": "#cbd5e1"},
+    {"slot": "bottom_left", "text": {"ko": "남은 적 {count.drone} · {count.brute}", "en": "Enemies left {count.drone} · {count.brute}"}, "size": 14, "color": "#94a3b8"},
+    {"slot": "bottom_right", "text": {"ko": "이동 WASD · 쏘기 방향키 또는 마우스 왼쪽", "en": "Move WASD · Shoot arrows or left mouse"}, "size": 13, "color": "#64748b"}
+  ],
+  "overlays": [
+    {"if": "over", "text": {"ko": "게임 오버", "en": "Game over"}, "sub": {"ko": "점수 {g.score} · R로 다시 시작", "en": "Score {g.score} · R to restart"}, "color": "#f87171", "dim": true},
+    {"if": "completed", "text": {"ko": "모든 웨이브 클리어!", "en": "All waves cleared!"}, "sub": {"ko": "점수 {g.score}", "en": "Score {g.score}"}, "color": "#ffdc5a", "dim": true}
+  ],
+  "events": {
+    "enemy_killed": {"text": "+{points}", "color": "#fde68a", "secs": 0.7},
+    "player_hit": {"flash": "#ff000050", "secs": 0.25},
+    "wave_started": {"text": {"ko": "웨이브 {wave}", "en": "Wave {wave}"}, "at": "center", "size": 30, "secs": 1.4, "color": "#e2e8f0"}
+  },
+  "sounds": {
+    "shot": {"wave": "square", "freq": [880, 440], "secs": 0.05, "duty": 0.25, "volume": 0.18},
+    "kill": {"wave": "square", "notes": "C5 G5", "step": 0.04, "duty": 0.25, "volume": 0.3},
+    "hurt": {"wave": "saw", "freq": [260, 80], "secs": 0.25, "lowpass": 1600, "volume": 0.45},
+    "wave": {"wave": "triangle", "notes": "G4 C5 E5 G5", "step": 0.07, "volume": 0.45},
+    "hum":  {"wave": "saw", "freq": 55, "secs": 1.0, "env": [0, 0, 1, 0], "lowpass": 400, "volume": 0.3}
+  },
+  "music": {
+    "tempo": 132, "steps_per_beat": 2, "volume": 0.2,
+    "tracks": [
+      {"wave": "triangle", "notes": "A2 - A2 - A2 - C3 - | G2 - G2 - G2 - E2 - | F2 - F2 - F2 - A2 - | E2 - E2 - G2 - B2 -", "volume": 0.6},
+      {"wave": "square", "duty": 0.25, "notes": "A4 ~ E5 ~ C5 ~ E5 ~ | G4 ~ D5 ~ B4 ~ D5 ~ | F4 ~ C5 ~ A4 ~ C5 ~ | E4 ~ B4 ~ G4 ~ B4 ~", "volume": 0.3, "lowpass": 2400}
+    ]
+  },
+  "tools": {
+    "watch": [
+      {"label": {"ko": "웨이브", "en": "Wave"}, "text": {"ko": "{g.wave}/{g.waves} · 남은 생성 {g.drones_left}+{g.brutes_left}", "en": "{g.wave}/{g.waves} · still to come {g.drones_left}+{g.brutes_left}"}},
+      {"label": {"ko": "적 · 총알", "en": "Enemies · bullets"}, "text": "{count.drone}+{count.brute} · {count.bullet}"},
+      {"label": {"ko": "점수", "en": "Score"}, "text": "{g.score}"}
+    ],
+    "fields": {"player": ["hp", "inv", "x", "y", "fx", "fy"], "drone": ["hp", "x", "y"], "brute": ["hp", "x", "y"]},
+    "hide_events": ["shot", "enemy_spawned"],
+    "tune": [
+      {"label": {"ko": "어둠", "en": "Darkness"}, "key": "dark", "value": 44, "min": 0, "max": 100, "step": 1, "note": {"ko": "경기장이 얼마나 어두운지", "en": "How dark the arena is"}},
+      {"label": {"ko": "빛의 크기", "en": "Light size"}, "key": "glow", "value": 70, "min": 10, "max": 200, "step": 5, "note": {"ko": "플레이어 주변의 빛", "en": "The light around the player"}}
+    ],
+    "suggest": [{"ko": "적이 조금 더 천천히 오게 해줘", "en": "Make the enemies come a little slower"}, {"ko": "총알을 더 크고 밝게 그려줘", "en": "Draw the bullets bigger and brighter"}, {"ko": "웨이브 사이에 쉬는 시간을 넣어줘", "en": "Add a rest between waves"}],
+    "tabs": [
+      {"name": {"ko": "상태", "en": "State"}, "parts": [{"part": "watch"}]},
+      {"name": {"ko": "웨이브", "en": "Wave"}, "parts": [
+        {"part": "value", "label": {"ko": "웨이브", "en": "Wave"}, "text": {"ko": "{g.wave}/{g.waves} · 남은 생성 {g.drones_left}+{g.brutes_left}", "en": "{g.wave}/{g.waves} · still to come {g.drones_left}+{g.brutes_left}"}},
+        {"part": "bar", "label": {"ko": "체력", "en": "Health"}, "value": "hp", "max": "max_hp", "text": "{hp} / {max_hp}"},
+        {"part": "select", "label": {"ko": "종류", "en": "Kind"}, "name": "kind", "choices": ["drone", "brute"]},
+        {"part": "slider", "label": {"ko": "몇 마리", "en": "How many"}, "name": "n", "min": 1, "max": 50, "step": 1, "value": 10},
+        {"part": "button", "label": {"ko": "소환", "en": "Spawn"}, "command": {"type": "dev_spawn", "kind": "$kind", "n": "$n"}, "note": {"ko": "위에서 고른 종류를 그 수만큼 가장자리에서 들여보냅니다", "en": "Sends in that many of the kind chosen above from the edges"}},
+        {"part": "button", "label": {"ko": "다음 웨이브", "en": "Next wave"}, "command": {"type": "dev_wave"}, "note": {"ko": "이 웨이브의 적을 없애고 다음 웨이브를 시작합니다 (마지막 웨이브에서는 게임을 깬 것이 됩니다)", "en": "Removes this wave's enemies and starts the next wave (on the last wave the game counts as cleared)"}},
+        {"part": "button", "label": {"ko": "체력 채우기", "en": "Heal"}, "command": {"type": "dev_heal"}},
+        {"part": "group", "title": {"ko": "브루트", "en": "Brute"}, "open": true, "parts": [
+          {"part": "table", "kind": "brute", "columns": ["id", "hp", "x", "y"], "limit": 12}
+        ]}
+      ]},
+      {"name": {"ko": "지도", "en": "Map"}, "parts": [
+        {"part": "select", "label": {"ko": "놓을 적", "en": "Enemy to place"}, "name": "kind", "choices": ["drone", "brute"]},
+        {"part": "screen", "name": "map", "size": [320, 180]},
+        {"part": "text", "text": {"ko": "지도를 클릭하면 그 자리에 적이 놓입니다. 오른쪽 클릭은 가까운 적을 고릅니다", "en": "A click on the map places an enemy there; a right click selects the nearest enemy"}, "dim": true}
+      ]},
+      {"name": {"ko": "엔티티", "en": "Entities"}, "parts": [{"part": "entities"}]},
+      {"name": {"ko": "이벤트", "en": "Events"}, "parts": [{"part": "events"}]},
+      {"name": {"ko": "조정", "en": "Tune"}, "parts": [{"part": "tune"}]}
+    ]
+  },
+  "input": {
+    "axes": [
+      {"command": "move", "field": "dx", "neg": ["A", "PadLeft"], "pos": ["D", "PadRight"]},
+      {"command": "move", "field": "dy", "neg": ["W", "PadUp"], "pos": ["S", "PadDown"]},
+      {"command": "aim", "field": "ax", "neg": ["Left", "PadX"], "pos": ["Right", "PadB"]},
+      {"command": "aim", "field": "ay", "neg": ["Up", "PadY"], "pos": ["Down", "PadA"]}
+    ]
+  },
+  "window_keys": {"restart": "R"}
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Drift",
+  "tile_px": 32, "scale": 1,
+  "background": "#0f2030",
+  "tiles": {"#": {"color": "#35506a"}},
+  "kinds": {
+    "boat": {"shape": "circle", "r": "r", "color": "#ffffff"},
+    "mine": {"shape": "circle", "r": "r", "color": "#f87171"},
+    "buoy": {"shape": "circle", "r": "r", "color": "#ffdc5a"}
+  },
+  "hud": [{"slot": "top_left", "text": "{g.sunk} sunk", "if": "g.sunk > 0"}],
+  "events": {"sunk": {"text": "!", "shake": 4}},
+  "menus": {
+    "title": {"title": "DRIFT", "items": [{"text": "Continue", "do": "load", "if_saved": true}, {"text": "Start", "do": "resume"}]},
+    "pause": {"title": "Paused", "items": [{"text": "Go on", "do": "resume"}, {"text": "Save", "do": "save"}]},
+    "next": {"title": "Reached", "items": [{"text": "Next", "do": "level:reef"}]}
+  },
+  "start_menu": "title",
+  "pause_menu": "pause",
+  "auto_menus": [{"if": "reached", "menu": "next"}],
+  "tools": {"tune": [{"label": "Oars", "key": "push", "value": 0.09, "min": 0.01, "max": 0.3, "step": 0.01}]},
+  "export": {"level": "drift_1"},
+  "input": {
+    "axes": [{"command": "steer", "field": "turn", "neg": ["Left", "A"], "pos": ["Right", "D"]}],
+    "buttons": [{"command": "row", "field": "on", "keys": ["Space", "PadA"]}]
+  }
+}

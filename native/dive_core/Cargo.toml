@@ -1,0 +1,10 @@
+[package]
+name = "dive_core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+serde_json = { workspace = true }
+sha2 = { workspace = true }
